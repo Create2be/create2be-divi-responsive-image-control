@@ -41,6 +41,7 @@ Classes: `c2b-img-max-1280 c2b-img-lcp`
 
 - [ ] In Chrome, Firefox and Safari, with the browser cache disabled, the network panel shows the expected files on mobile and desktop.
 - [ ] Images remain sharp on a high-density screen, and cropping is unchanged.
+- [ ] Images keep their displayed width. An image narrower than before means that the cap is too low for its column.
 - [ ] Transferred bytes, LCP and CLS are compared before and after.
 
 ## 7. Production

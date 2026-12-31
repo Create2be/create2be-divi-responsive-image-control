@@ -70,7 +70,7 @@ When several classes are combined:
 
 If a class is unknown, if two different sizes are requested, or if no suitable file exists, the module keeps its original markup, loading classes included. The diagnostic gives the reason.
 
-The cap applies to the file, not to the layout: the displayed size is still set in Divi.
+The plugin does not stretch images. If the chosen file is narrower than the space available, the image is displayed at the width of the file: with `c2b-img-medium`, an image that used to fill an 820 px column becomes 300 px wide. Choose a cap larger than the displayed width, or set the image width in Divi.
 
 ## Settings
 
@@ -104,7 +104,7 @@ Deleting the plugin leaves one small option in the database, `c2b_ric_settings`.
 
 ## Automated tests
 
-[GitHub Actions](https://github.com/Create2be/create2be-divi-responsive-image-control/actions) tests the plugin every week, and on every code change, with WordPress 6.7, the current version and the upcoming one. The tests use real image files and the markup produced by Divi 5.21.0. Divi is a commercial product and is not installed for these tests: try the plugin on a staging site first, and again after every major Divi update.
+[GitHub Actions](https://github.com/Create2be/create2be-divi-responsive-image-control/actions) tests the plugin every week, and on every code change, with WordPress 6.7, the current version and the upcoming one. The tests use real image files and the markup produced by Divi 5.21.0. Divi is a commercial product and is not installed for these tests. Version 1.0.0 was also checked on a site running Divi 5.21.0 and WordPress 7.2. Try the plugin on a staging site first, and again after every major Divi update.
 
 To run them on a disposable site: `wp eval-file tests/compat.php`. `php tests/run.php /path/to/wordpress` runs 45 further checks without a database.
 
