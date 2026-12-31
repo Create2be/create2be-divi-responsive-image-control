@@ -152,7 +152,7 @@ $guard('Updates', static function () use ($check) {
     $mock = static function ($value, $request, $url) use (&$reply, &$asked) {
         $answer = static fn($code, $body) => ['headers' => [], 'body' => $body, 'response' => ['code' => $code, 'message' => ''], 'cookies' => [], 'filename' => null];
         if (str_contains($url, 'api.wordpress.org')) return $answer(200, '{"plugins":[],"translations":[],"no_update":[]}');
-        if (!str_contains($url, 'github.com')) return $answer(404, ''); // Other plugins.
+        if (!str_starts_with($url, Ric\REPOSITORY . '/')) return $answer(404, ''); // Other plugins.
         $asked[] = [$url, $request['user-agent']];
         return is_array($reply) ? $answer(200, wp_json_encode($reply)) : $answer(404, 'Not Found');
     };
