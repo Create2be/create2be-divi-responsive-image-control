@@ -1,0 +1,32 @@
+name: Release ZIP
+
+# When a release is published, builds the plugin and attaches the installable ZIP.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+      - name: Check that the tag matches the plugin version
+        run: |
+          version=$(sed -n 's/^ \* Version:[[:space:]]*//p' create2be-responsive-image-control.php | head -1)
+          if [ "$TAG" != "$version" ]; then
+            echo "::error::The tag is $TAG but the plugin version is $version."
+            exit 1
+          fi
+      - name: Build and attach the ZIP
+        run: |
+          bin/build.sh
+          gh release upload "$TAG" dist/create2be-divi-responsive-image-control.zip --clobber

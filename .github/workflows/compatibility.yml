@@ -1,0 +1,103 @@
+name: Compatibility
+
+on:
+  schedule:
+    - cron: '43 5 * * 1' # Every Monday at 05:43 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compatibility-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: WordPress ${{ matrix.wp }} · PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { wp: '6.7', php: '8.2' } # Minimum versions
+          - { wp: latest, php: '8.2' }
+          - { wp: latest, php: '8.4' }
+          - { wp: latest, php: '8.5' }
+          - { wp: nightly, php: '8.5' } # Upcoming WordPress version
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: wordpress
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -proot" --health-interval=5s
+          --health-timeout=5s --health-retries=20
+    env:
+      SITE: /tmp/site
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mysqli, intl, gd, zip
+          tools: wp-cli
+          coverage: none
+
+      - name: PHP syntax
+        run: find . -name '*.php' -not -path './dist/*' -print0 | xargs -0 -n1 php -l
+
+      - name: Install WordPress and the plugin ZIP
+        run: |
+          bin/build.sh
+          mkdir -p "$SITE" && cd "$SITE"
+          wp core download --version='${{ matrix.wp }}'
+          wp config create --dbname=wordpress --dbuser=root --dbpass=root --dbhost=127.0.0.1 --extra-php <<'PHP'
+          define( 'WP_DEBUG', true );
+          define( 'WP_DEBUG_LOG', true );
+          define( 'WP_DEBUG_DISPLAY', false );
+          define( 'DISABLE_WP_CRON', true );
+          PHP
+          wp core install --url=http://localhost --title=Test --admin_user=admin --admin_password=admin --admin_email=test@example.com --skip-email
+          wp plugin install "$GITHUB_WORKSPACE/dist/create2be-divi-responsive-image-control.zip" --activate
+          wp plugin is-active create2be-responsive-image-control
+
+      - name: Tests with simulated data
+        run: php tests/run.php "$SITE"
+
+      - name: Compatibility tests
+        run: cd "$SITE" && wp eval-file "$GITHUB_WORKSPACE/tests/compat.php"
+
+      - name: PHP errors from the plugin
+        if: always()
+        run: |
+          log="$SITE/wp-content/debug.log"
+          if [ -f "$log" ] && grep -E 'plugins/create2be-responsive-image-control/' "$log"; then exit 1; fi
+
+  alert:
+    name: Open an issue on failure
+    needs: tests
+    if: failure() && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TITLE: Compatibility tests failing
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - run: |
+          body="The weekly tests failed. Details: $RUN_URL"
+          number=$(gh issue list --state open --limit 200 --json number,title --jq 'map(select(.title == env.TITLE)) | .[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "$body"
+          else
+            gh issue create --title "$TITLE" --body "$body"
+          fi
