@@ -74,6 +74,15 @@ jobs:
       - name: Compatibility tests
         run: cd "$SITE" && wp eval-file "$GITHUB_WORKSPACE/tests/compat.php"
 
+      - name: Plugin removal
+        run: |
+          cd "$SITE"
+          cp -r wp-content/plugins/create2be-responsive-image-control wp-content/plugins/create2be-responsive-image-control-main
+          wp plugin uninstall create2be-responsive-image-control-main
+          wp eval-file "$GITHUB_WORKSPACE/tests/uninstall.php" kept
+          wp plugin uninstall create2be-responsive-image-control --deactivate
+          wp eval-file "$GITHUB_WORKSPACE/tests/uninstall.php" removed
+
       - name: PHP errors from the plugin
         if: always()
         run: |

@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 folder=create2be-responsive-image-control
 mkdir -p "dist/$folder"
-cp -R create2be-responsive-image-control.php render.php admin.php updates.php languages LICENSE "dist/$folder/"
+cp -R create2be-responsive-image-control.php render.php admin.php updates.php uninstall.php languages LICENSE "dist/$folder/"
 cd dist
 zip -qrX create2be-divi-responsive-image-control.zip "$folder"
 echo "dist/create2be-divi-responsive-image-control.zip"

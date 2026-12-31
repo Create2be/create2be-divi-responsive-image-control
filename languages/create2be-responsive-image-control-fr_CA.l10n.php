@@ -1,7 +1,7 @@
 <?php
 return [
 	'language' => 'fr_CA',
-	'project-id-version' => 'Create2be – Responsive Image Control 1.1.0',
+	'project-id-version' => 'Create2be – Responsive Image Control 1.1.1',
 	'messages' => [
 		'Opt-in responsive image controls for native Divi 5 Image modules. Agency Edition.' => 'Contrôle des images responsives sur les modules Image natifs de Divi 5, activé par classe CSS. Édition agence.',
 		'Agency Edition. Add a c2b-img-* class to a native Divi 5 Image module to enable processing.' => 'Édition agence. Ajoutez une classe c2b-img-* à un module Image natif de Divi 5 pour activer le traitement.',

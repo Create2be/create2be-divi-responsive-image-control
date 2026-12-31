@@ -4,7 +4,7 @@
 
 Lets you choose which image file sizes Divi 5 sends to visitors, one Image module at a time, with a CSS class.
 
-**Version** 1.1.0 · **WordPress** 6.7 or later · **PHP** 8.2 or later · **Divi** 5
+**Version** 1.1.1 · **WordPress** 6.7 or later · **PHP** 8.2 or later · **Divi** 5
 
 ## Background
 
@@ -104,10 +104,11 @@ Before using the plugin on a live site, follow the [staging checklist](docs/stag
 
 Deactivating the plugin restores Divi's markup: purge the page cache afterwards. The classes left on the modules have no effect.
 
-Deleting the plugin leaves one small option in the database, `c2b_ric_settings`. To remove it: `wp option delete c2b_ric_settings`.
+Deleting the plugin removes its settings, on every site of a multisite network. If another copy of the plugin is installed, they are kept. Updating or deactivating the plugin keeps them.
 
 ## Changelog
 
+- **1.1.1**: settings are removed when the plugin is deleted.
 - **1.1.0**: new versions are offered in WordPress and MainWP.
 - **1.0.0**: first public version.
 
