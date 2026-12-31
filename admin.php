@@ -69,7 +69,7 @@ function settings_page(): void {
 	?>
 	<div class="wrap">
 		<h1>Create2be – Responsive Image Control</h1>
-		<p><?php esc_html_e( 'Agency Edition 1.0.0. Add a c2b-img-* class to a native Divi 5 Image module to enable processing.', DOMAIN ); ?></p>
+		<p><?php esc_html_e( 'Agency Edition. Add a c2b-img-* class to a native Divi 5 Image module to enable processing.', DOMAIN ); ?></p>
 		<?php if ( $status === 'imported' || $status === 'invalid' ) : ?>
 			<p role="status"><?php echo esc_html( $status === 'imported' ? __( 'Settings imported.', DOMAIN ) : __( 'Invalid settings file. Existing settings were kept.', DOMAIN ) ); ?></p>
 		<?php endif; ?>

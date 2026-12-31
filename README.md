@@ -4,7 +4,7 @@
 
 Lets you choose which image file sizes Divi 5 sends to visitors, one Image module at a time, with a CSS class.
 
-**Version** 1.0.0 · **WordPress** 6.7 or later · **PHP** 8.2 or later · **Divi** 5
+**Version** 1.1.0 · **WordPress** 6.7 or later · **PHP** 8.2 or later · **Divi** 5
 
 ## Background
 
@@ -29,7 +29,15 @@ For example, with `c2b-img-max-980 c2b-img-auto c2b-img-lazy`:
 
 Do not use GitHub's **Code → Download ZIP** button: the folder it contains has a different name, and WordPress would install it as a separate plugin.
 
-To update, upload the new ZIP over the previous version. WordPress does not announce new versions: use **Watch → Custom → Releases** on GitHub to be notified.
+## Updates
+
+From version 1.1.0, new versions appear in **Dashboard → Updates** like any other plugin, and in tools that rely on WordPress update data, such as MainWP. The plugin must be active.
+
+To go from 1.0.0 to 1.1.0, upload the new ZIP over the previous version. With MainWP, use **Install Plugins → Upload .zip file** and select **Overwrite existing version**.
+
+The site reads a small file attached to the latest GitHub release, when WordPress checks for updates. The plugin sends neither the site address nor any other information about the site; as with any request, GitHub sees the server's IP address. A new version can take up to 12 hours to appear: use **Check again** on the Updates page to see it sooner.
+
+To stop these checks, for example on a fork, remove the `Update URI` header.
 
 ## Getting started
 
@@ -100,6 +108,7 @@ Deleting the plugin leaves one small option in the database, `c2b_ric_settings`.
 
 ## Changelog
 
+- **1.1.0**: new versions are offered in WordPress and MainWP.
 - **1.0.0**: first public version.
 
 ## Automated tests
@@ -107,6 +116,16 @@ Deleting the plugin leaves one small option in the database, `c2b_ric_settings`.
 [GitHub Actions](https://github.com/Create2be/create2be-divi-responsive-image-control/actions) tests the plugin every week, and on every code change, with WordPress 6.7, the current version and the upcoming one. The tests use real image files and the markup produced by Divi 5.21.0. Divi is a commercial product and is not installed for these tests. Version 1.0.0 was also checked on a site running Divi 5.21.0 and WordPress 7.2. Try the plugin on a staging site first, and again after every major Divi update.
 
 To run them on a disposable site: `wp eval-file tests/compat.php`. `php tests/run.php /path/to/wordpress` runs 45 further checks without a database.
+
+## Publishing a new version
+
+1. Change `Version` in `create2be-responsive-image-control.php`, and `Tested up to`, `Requires at least` or `Requires PHP` if needed. Update this README.
+2. Push to `main` and wait for the tests to pass.
+3. Publish a GitHub release whose tag is the bare version number, such as `1.2.0`. Do not mark it as a pre-release.
+
+The release workflow then attaches the ZIP and `update.json`, which announces the version to the sites. Every site with the plugin will be offered this version: test it on a staging site first.
+
+If a release is faulty, publish a corrected version with a higher number. Deleting the release stops new updates, but does not restore the previous version on updated sites.
 
 ## License
 

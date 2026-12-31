@@ -1,6 +1,7 @@
-name: Release ZIP
+name: Release files
 
-# When a release is published, builds the plugin and attaches the installable ZIP.
+# When a release is published, builds the plugin and attaches the installable ZIP,
+# then update.json, which announces the version to the sites. The ZIP must come first.
 on:
   release:
     types: [published]
@@ -26,7 +27,8 @@ jobs:
             echo "::error::The tag is $TAG but the plugin version is $version."
             exit 1
           fi
-      - name: Build and attach the ZIP
+      - name: Build and attach the files
         run: |
           bin/build.sh
           gh release upload "$TAG" dist/create2be-divi-responsive-image-control.zip --clobber
+          gh release upload "$TAG" dist/update.json --clobber

@@ -141,6 +141,49 @@ $guard('Translations', static function () use ($check) {
     }
 });
 
+$guard('Updates', static function () use ($check) {
+    $file = 'create2be-responsive-image-control/create2be-responsive-image-control.php';
+    $installed = get_plugin_data(WP_PLUGIN_DIR . "/$file", false, false);
+    $check('Update URI header matches the repository', $installed['UpdateURI'] === Ric\REPOSITORY, $installed['UpdateURI']);
+
+    // WordPress.org and GitHub are simulated.
+    $reply = null;
+    $asked = [];
+    $mock = static function ($value, $request, $url) use (&$reply, &$asked) {
+        $answer = static fn($code, $body) => ['headers' => [], 'body' => $body, 'response' => ['code' => $code, 'message' => ''], 'cookies' => [], 'filename' => null];
+        if (str_contains($url, 'api.wordpress.org')) return $answer(200, '{"plugins":[],"translations":[],"no_update":[]}');
+        if (!str_contains($url, 'github.com')) return $answer(404, ''); // Other plugins.
+        $asked[] = [$url, $request['user-agent']];
+        return is_array($reply) ? $answer(200, wp_json_encode($reply)) : $answer(404, 'Not Found');
+    };
+    add_filter('pre_http_request', $mock, 10, 3);
+    $updates = static function ($release) use (&$reply, $file) {
+        $reply = $release;
+        delete_site_transient('update_plugins');
+        wp_update_plugins();
+        $found = get_site_transient('update_plugins');
+        return [$found->response[$file] ?? null, $found->no_update[$file] ?? null];
+    };
+    $release = ['version' => '99.1.0', 'requires' => '6.7', 'requires_php' => '8.2', 'tested' => '7.2'];
+
+    [$new] = $updates($release);
+    $check('new version offered', ($new->new_version ?? '') === '99.1.0', $new);
+    $check('package taken from the repository', ($new->package ?? '') === Ric\REPOSITORY . '/releases/download/99.1.0/create2be-divi-responsive-image-control.zip', $new);
+    $check('site address not disclosed', $asked === [[Ric\REPOSITORY . '/releases/latest/download/update.json', 'WordPress']], $asked);
+    [$new, $same] = $updates(['version' => $installed['Version']] + $release);
+    $check('current version: nothing offered', $new === null && $same !== null, [$new, $same]);
+    $check('release not found: nothing offered', $updates(null)[0] === null);
+    $check('invalid release file: nothing offered', $updates(['version' => '99/../x'] + $release)[0] === null && $updates(['version' => '99.1.0'])[0] === null);
+    $check('other GitHub plugins unaffected', apply_filters('update_plugins_github.com', false, ['UpdateURI' => 'https://github.com/other/plugin'], 'other/other.php', []) === false);
+
+    require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
+    $reply = $release;
+    $details = plugins_api('plugin_information', ['slug' => 'create2be-responsive-image-control']);
+    $check('details window', !is_wp_error($details) && $details->version === '99.1.0', $details);
+    remove_filter('pre_http_request', $mock);
+    delete_site_transient('update_plugins');
+});
+
 wp_delete_attachment($image, true);
 echo $failures ? "\n$failures failure(s).\n" : "\nAll tests passed.\n";
 if ($failures) exit(1);

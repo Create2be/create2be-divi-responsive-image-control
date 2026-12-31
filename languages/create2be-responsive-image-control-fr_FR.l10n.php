@@ -1,10 +1,10 @@
 <?php
 return [
 	'language' => 'fr_FR',
-	'project-id-version' => 'Create2be – Responsive Image Control 1.0.0',
+	'project-id-version' => 'Create2be – Responsive Image Control 1.1.0',
 	'messages' => [
 		'Opt-in responsive image controls for native Divi 5 Image modules. Agency Edition.' => 'Contrôle des images responsives sur les modules Image natifs de Divi 5, activé par classe CSS. Édition agence.',
-		'Agency Edition 1.0.0. Add a c2b-img-* class to a native Divi 5 Image module to enable processing.' => 'Édition agence 1.0.0. Ajoutez une classe c2b-img-* à un module Image natif de Divi 5 pour activer le traitement.',
+		'Agency Edition. Add a c2b-img-* class to a native Divi 5 Image module to enable processing.' => 'Édition agence. Ajoutez une classe c2b-img-* à un module Image natif de Divi 5 pour activer le traitement.',
 		'Settings imported.' => 'Réglages importés.',
 		'Invalid settings file. Existing settings were kept.' => 'Fichier de réglages invalide. Les réglages existants ont été conservés.',
 		'Simulation' => 'Simulation',
@@ -29,6 +29,7 @@ return [
 		'No change needed' => 'Aucun changement nécessaire',
 		'Simulated' => 'Simulé',
 		'Applied' => 'Appliqué',
+		'The latest version could not be read from GitHub.' => 'La dernière version n’a pas pu être lue sur GitHub.',
 		'Create2be image diagnostic' => 'Diagnostic des images Create2be',
 	],
 ];
