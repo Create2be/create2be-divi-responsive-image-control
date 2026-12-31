@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name: Create2be – Responsive Image Control
+ * Plugin Name: Create2be – Divi Responsive Image Control
  * Description: Opt-in responsive image controls for native Divi 5 Image modules. Agency Edition.
- * Version: 1.1.1
+ * Version: 1.1.2
  * Requires at least: 6.7
  * Tested up to: 7.2
  * Requires PHP: 8.2

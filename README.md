@@ -1,10 +1,10 @@
-# Create2be – Responsive Image Control
+# Create2be – Divi Responsive Image Control
 
 **[⬇ Download the plugin (ZIP)](https://github.com/Create2be/create2be-divi-responsive-image-control/releases/latest/download/create2be-divi-responsive-image-control.zip)** — do not use the green **Code** button, which does not provide an installable version.
 
 Lets you choose which image file sizes Divi 5 sends to visitors, one Image module at a time, with a CSS class.
 
-**Version** 1.1.1 · **WordPress** 6.7 or later · **PHP** 8.2 or later · **Divi** 5
+**Version** 1.1.2 · **WordPress** 6.7 or later · **PHP** 8.2 or later · **Divi** 5
 
 ## Background
 
@@ -108,6 +108,7 @@ Deleting the plugin removes its settings, on every site of a multisite network. 
 
 ## Changelog
 
+- **1.1.2**: the plugin title now mentions Divi, like the repository. The installation folder is unchanged.
 - **1.1.1**: settings are removed when the plugin is deleted.
 - **1.1.0**: new versions are offered in WordPress and MainWP.
 - **1.0.0**: first public version.

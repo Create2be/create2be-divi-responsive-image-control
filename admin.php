@@ -46,7 +46,7 @@ function decode_settings( string $json ): ?array {
 }
 
 add_action( 'admin_menu', static function () {
-	add_options_page( 'Create2be – Responsive Image Control', 'Create2be Image Control', 'manage_options', DOMAIN, __NAMESPACE__ . '\\settings_page' );
+	add_options_page( 'Create2be – Divi Responsive Image Control', 'Create2be Image Control', 'manage_options', DOMAIN, __NAMESPACE__ . '\\settings_page' );
 } );
 add_action( 'admin_init', static function () {
 	register_setting( 'c2b_ric', OPTION, [ 'type' => 'array', 'sanitize_callback' => __NAMESPACE__ . '\\sanitize_settings' ] );
@@ -68,7 +68,7 @@ function settings_page(): void {
 	$status = $_GET['c2b_status'] ?? '';
 	?>
 	<div class="wrap">
-		<h1>Create2be – Responsive Image Control</h1>
+		<h1>Create2be – Divi Responsive Image Control</h1>
 		<p><?php esc_html_e( 'Agency Edition. Add a c2b-img-* class to a native Divi 5 Image module to enable processing.', DOMAIN ); ?></p>
 		<?php if ( $status === 'imported' || $status === 'invalid' ) : ?>
 			<p role="status"><?php echo esc_html( $status === 'imported' ? __( 'Settings imported.', DOMAIN ) : __( 'Invalid settings file. Existing settings were kept.', DOMAIN ) ); ?></p>

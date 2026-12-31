@@ -62,7 +62,7 @@ function update_details( $result, $action, $args ) {
 	}
 	$link = '<p><a href="' . esc_url( REPOSITORY . '/releases' ) . '" target="_blank" rel="noopener">GitHub</a></p>';
 	return (object) [
-		'name' => 'Create2be – Responsive Image Control',
+		'name' => 'Create2be – Divi Responsive Image Control',
 		'slug' => DOMAIN,
 		'version' => $release['version'],
 		'author' => '<a href="https://create2.be">Create2be</a>',
